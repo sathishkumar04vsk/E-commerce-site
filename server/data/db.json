@@ -1,0 +1,101 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Demo Customer",
+      "email": "customer@example.com",
+      "password": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "role": "customer",
+      "locked": false
+    },
+    {
+      "id": 2,
+      "name": "Store Admin",
+      "email": "admin@example.com",
+      "password": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "role": "admin",
+      "locked": false
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Mouse",
+      "category": "Accessories",
+      "price": 799,
+      "stock": 12,
+      "rating": 4.4,
+      "description": "Ergonomic wireless mouse with silent clicks."
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Keyboard",
+      "category": "Accessories",
+      "price": 2499,
+      "stock": 6,
+      "rating": 4.6,
+      "description": "Compact mechanical keyboard with tactile switches."
+    },
+    {
+      "id": 3,
+      "name": "USB-C Hub",
+      "category": "Accessories",
+      "price": 1499,
+      "stock": 0,
+      "rating": 4.1,
+      "description": "Six-port USB-C hub with HDMI and card reader."
+    },
+    {
+      "id": 4,
+      "name": "Noise-Cancelling Headphones",
+      "category": "Audio",
+      "price": 5999,
+      "stock": 4,
+      "rating": 4.7,
+      "description": "Over-ear wireless headphones with active noise cancellation."
+    },
+    {
+      "id": 5,
+      "name": "Laptop Stand",
+      "category": "Office",
+      "price": 1299,
+      "stock": 18,
+      "rating": 4.3,
+      "description": "Adjustable aluminium stand for laptops up to 16 inches."
+    },
+    {
+      "id": 6,
+      "name": "Web Camera",
+      "category": "Office",
+      "price": 2199,
+      "stock": 8,
+      "rating": 4,
+      "description": "1080p webcam with built-in microphone."
+    }
+  ],
+  "coupons": [
+    {
+      "code": "SAVE10",
+      "type": "percent",
+      "value": 10,
+      "minimum": 1000,
+      "active": true
+    },
+    {
+      "code": "FLAT500",
+      "type": "fixed",
+      "value": 500,
+      "minimum": 5000,
+      "active": true
+    },
+    {
+      "code": "EXPIRED20",
+      "type": "percent",
+      "value": 20,
+      "minimum": 0,
+      "active": false
+    }
+  ],
+  "orders": [
+  ]
+}
