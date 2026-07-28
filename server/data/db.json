@@ -15,6 +15,14 @@
       "password": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
       "role": "admin",
       "locked": false
+    },
+    {
+      "id": 3,
+      "name": "Sathishkumar V",
+      "email": "sathish04vsk@gmail.com",
+      "password": "$2b$10$Kpagu5sAe9PjXfm3Vzc8l.q7u8wmW2R6hB5YuvQfWV7uNsdf95iJi",
+      "role": "customer",
+      "locked": false
     }
   ],
   "products": [
@@ -32,7 +40,7 @@
       "name": "Mechanical Keyboard",
       "category": "Accessories",
       "price": 2499,
-      "stock": 6,
+      "stock": 5,
       "rating": 4.6,
       "description": "Compact mechanical keyboard with tactile switches."
     },
@@ -97,5 +105,33 @@
     }
   ],
   "orders": [
+    {
+      "id": "ORD-1785257809632",
+      "userId": 3,
+      "items": [
+        {
+          "productId": 2,
+          "name": "Mechanical Keyboard",
+          "price": 2499,
+          "quantity": 1
+        }
+      ],
+      "address": {
+        "name": "Sathishkumar V",
+        "line1": "80th feet road, kalayan nagar",
+        "city": "Bengaluru",
+        "postalCode": "560043",
+        "phone": "9003386200"
+      },
+      "paymentMethod": "CARD",
+      "couponCode": null,
+      "subtotal": 2499,
+      "discount": 0,
+      "tax": 449.82,
+      "delivery": 0,
+      "total": 2948.82,
+      "status": "Confirmed",
+      "createdAt": "2026-07-28T16:56:49.632Z"
+    }
   ]
 }
