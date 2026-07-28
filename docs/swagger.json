@@ -1,0 +1,1017 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "TestMart API",
+    "version": "1.0.0",
+    "description": "OpenAPI specification for the TestMart e-commerce server. The server defaults to PRACTICE_BUGS=true, which intentionally prevents valid coupon discounts from being deducted from order totals."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000/api",
+      "description": "Local development server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Health"
+    },
+    {
+      "name": "Authentication"
+    },
+    {
+      "name": "Products"
+    },
+    {
+      "name": "Coupons"
+    },
+    {
+      "name": "Orders"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Check API health",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "API is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                },
+                "example": {
+                  "status": "ok",
+                  "practiceBugs": true
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Register a customer account",
+        "operationId": "registerUser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              },
+              "example": {
+                "name": "Asha Kumar",
+                "email": "asha@example.com",
+                "password": "password123"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Account created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Email is already registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Email is already registered"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Missing field, invalid email, or invalid password length",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "missingFields": {
+                    "value": {
+                      "message": "Name, email and password are required"
+                    }
+                  },
+                  "invalidEmail": {
+                    "value": {
+                      "message": "Enter a valid email address"
+                    }
+                  },
+                  "invalidPassword": {
+                    "value": {
+                      "message": "Password must contain 8 to 20 characters"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Log in and obtain a JWT",
+        "operationId": "loginUser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              },
+              "example": {
+                "email": "customer@example.com",
+                "password": "password"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Email or password is incorrect",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Invalid email or password"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The account is locked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Account is locked"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Email or password is missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Email and password are required"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "List, search, and filter products",
+        "operationId": "getProducts",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring search over product name and description",
+            "schema": {
+              "type": "string"
+            },
+            "example": "mouse"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Exact, case-sensitive category",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Office"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching products; an empty array is returned when nothing matches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Product"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/products/{id}": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Get a product by ID",
+        "operationId": "getProductById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Product was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Product not found"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/coupons/validate": {
+      "post": {
+        "tags": [
+          "Coupons"
+        ],
+        "summary": "Validate a coupon and calculate its discount",
+        "operationId": "validateCoupon",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CouponValidationRequest"
+              },
+              "example": {
+                "code": "SAVE10",
+                "subtotal": 2499
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Coupon is valid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouponValidationResponse"
+                },
+                "example": {
+                  "code": "SAVE10",
+                  "discount": 249.9
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationError"
+          },
+          "404": {
+            "description": "Coupon was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Coupon not found"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Coupon is inactive or subtotal is below the minimum",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "expired": {
+                    "value": {
+                      "message": "Coupon has expired"
+                    }
+                  },
+                  "minimum": {
+                    "value": {
+                      "message": "Minimum order value is ₹1000"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Create an order",
+        "description": "Uses current server-side prices and reduces stock on success. Invalid coupons are silently ignored. With PRACTICE_BUGS=true, the total intentionally does not subtract the discount.",
+        "operationId": "createOrder",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              },
+              "example": {
+                "items": [
+                  {
+                    "productId": 2,
+                    "quantity": 1
+                  }
+                ],
+                "address": {
+                  "name": "Demo Customer",
+                  "line1": "12 Test Street",
+                  "city": "Bengaluru",
+                  "postalCode": "560001"
+                },
+                "paymentMethod": "COD",
+                "couponCode": "SAVE10"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order created and stock reduced",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                },
+                "example": {
+                  "id": "ORD-1785116914696",
+                  "userId": 1,
+                  "items": [
+                    {
+                      "productId": 2,
+                      "name": "Mechanical Keyboard",
+                      "price": 2499,
+                      "quantity": 1
+                    }
+                  ],
+                  "address": {
+                    "name": "Demo Customer",
+                    "line1": "12 Test Street",
+                    "city": "Bengaluru",
+                    "postalCode": "560001"
+                  },
+                  "paymentMethod": "COD",
+                  "couponCode": "SAVE10",
+                  "subtotal": 2499,
+                  "discount": 249.9,
+                  "tax": 449.82,
+                  "delivery": 0,
+                  "total": 2948.82,
+                  "status": "Confirmed",
+                  "createdAt": "2026-07-27T01:48:34.696Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationError"
+          },
+          "404": {
+            "description": "One of the requested products was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Product 999 not found"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A product has insufficient stock",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Mechanical Keyboard has insufficient stock"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Cart, address, payment method, or quantity validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "emptyCart": {
+                    "value": {
+                      "message": "Cart is empty"
+                    }
+                  },
+                  "invalidAddress": {
+                    "value": {
+                      "message": "Enter a valid delivery address and 6-digit postal code"
+                    }
+                  },
+                  "invalidPayment": {
+                    "value": {
+                      "message": "Select a valid payment method"
+                    }
+                  },
+                  "invalidQuantity": {
+                    "value": {
+                      "message": "Quantity must be between 1 and 5"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Get the authenticated user's order history",
+        "description": "Returns only the current user's orders, newest first.",
+        "operationId": "getOrders",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order history; an empty array is returned when the user has no orders",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Order"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/AuthenticationError"
+          },
+          "500": {
+            "$ref": "#/components/responses/UnexpectedError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT returned by the register or login endpoint. Tokens expire after 2 hours."
+      }
+    },
+    "responses": {
+      "AuthenticationError": {
+        "description": "Bearer token is missing, invalid, or expired",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "missing": {
+                "value": {
+                  "message": "Authentication required"
+                }
+              },
+              "invalid": {
+                "value": {
+                  "message": "Invalid or expired token"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UnexpectedError": {
+        "description": "Unexpected server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "message": "Unexpected server error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Health": {
+        "type": "object",
+        "required": [
+          "status",
+          "practiceBugs"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "practiceBugs": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "password"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 20,
+            "format": "password"
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "User": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "locked"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "Demo Customer"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "customer@example.com"
+          },
+          "role": {
+            "type": "string",
+            "example": "customer"
+          },
+          "locked": {
+            "type": "boolean",
+            "example": false
+          }
+        }
+      },
+      "AuthResponse": {
+        "type": "object",
+        "required": [
+          "user",
+          "token"
+        ],
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "token": {
+            "type": "string",
+            "description": "JWT bearer token",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        }
+      },
+      "Product": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "price",
+          "stock",
+          "rating",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 2
+          },
+          "name": {
+            "type": "string",
+            "example": "Mechanical Keyboard"
+          },
+          "category": {
+            "type": "string",
+            "example": "Accessories"
+          },
+          "price": {
+            "type": "number",
+            "format": "double",
+            "example": 2499
+          },
+          "stock": {
+            "type": "integer",
+            "example": 6
+          },
+          "rating": {
+            "type": "number",
+            "format": "double",
+            "example": 4.6
+          },
+          "description": {
+            "type": "string",
+            "example": "Compact mechanical keyboard with tactile switches."
+          }
+        }
+      },
+      "CouponValidationRequest": {
+        "type": "object",
+        "required": [
+          "code",
+          "subtotal"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "SAVE10"
+          },
+          "subtotal": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "example": 2499
+          }
+        }
+      },
+      "CouponValidationResponse": {
+        "type": "object",
+        "required": [
+          "code",
+          "discount"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "SAVE10"
+          },
+          "discount": {
+            "type": "number",
+            "format": "double",
+            "example": 249.9
+          }
+        }
+      },
+      "OrderItemRequest": {
+        "type": "object",
+        "required": [
+          "productId",
+          "quantity"
+        ],
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "example": 2
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "example": 1
+          }
+        }
+      },
+      "OrderItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OrderItemRequest"
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "price"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "Mechanical Keyboard"
+              },
+              "price": {
+                "type": "number",
+                "format": "double",
+                "example": 2499
+              }
+            }
+          }
+        ]
+      },
+      "Address": {
+        "type": "object",
+        "required": [
+          "name",
+          "line1",
+          "city",
+          "postalCode"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Demo Customer"
+          },
+          "line1": {
+            "type": "string",
+            "example": "12 Test Street"
+          },
+          "city": {
+            "type": "string",
+            "example": "Bengaluru"
+          },
+          "postalCode": {
+            "type": "string",
+            "pattern": "^\\d{6}$",
+            "example": "560001"
+          }
+        }
+      },
+      "CreateOrderRequest": {
+        "type": "object",
+        "required": [
+          "items",
+          "address",
+          "paymentMethod"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/OrderItemRequest"
+            }
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "COD",
+              "CARD"
+            ]
+          },
+          "couponCode": {
+            "type": "string",
+            "nullable": true,
+            "example": "SAVE10"
+          }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "required": [
+          "id",
+          "userId",
+          "items",
+          "address",
+          "paymentMethod",
+          "couponCode",
+          "subtotal",
+          "discount",
+          "tax",
+          "delivery",
+          "total",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "ORD-1785116914696"
+          },
+          "userId": {
+            "type": "integer",
+            "example": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            }
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "COD",
+              "CARD"
+            ]
+          },
+          "couponCode": {
+            "type": "string",
+            "nullable": true,
+            "example": "SAVE10"
+          },
+          "subtotal": {
+            "type": "number",
+            "format": "double",
+            "example": 2499
+          },
+          "discount": {
+            "type": "number",
+            "format": "double",
+            "example": 249.9
+          },
+          "tax": {
+            "type": "number",
+            "format": "double",
+            "example": 449.82
+          },
+          "delivery": {
+            "type": "number",
+            "format": "double",
+            "example": 0
+          },
+          "total": {
+            "type": "number",
+            "format": "double",
+            "description": "When PRACTICE_BUGS=true, the discount is intentionally not deducted.",
+            "example": 2948.82
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Confirmed"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-07-27T01:48:34.696Z"
+          }
+        }
+      }
+    }
+  }
+}
