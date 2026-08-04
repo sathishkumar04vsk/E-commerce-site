@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "TestMart API",
-    "version": "1.0.0",
-    "description": "OpenAPI specification for the TestMart e-commerce server. The server defaults to PRACTICE_BUGS=true, which intentionally prevents valid coupon discounts from being deducted from order totals."
+    "version": "1.1.0",
+    "description": "OpenAPI specification for the TestMart e-commerce server. The server defaults to PRACTICE_BUGS=false, so valid coupon discounts are deducted from order totals. Set PRACTICE_BUGS=true to enable the intentional discount-calculation defect used for testing practice."
   },
   "servers": [
     {
@@ -104,7 +104,7 @@
             }
           },
           "422": {
-            "description": "Missing field, invalid email, or invalid password length",
+            "description": "Missing field, invalid email, invalid name length, or invalid password",
             "content": {
               "application/json": {
                 "schema": {
@@ -121,9 +121,19 @@
                       "message": "Enter a valid email address"
                     }
                   },
-                  "invalidPassword": {
+                  "invalidName": {
                     "value": {
-                      "message": "Password must contain 8 to 20 characters"
+                      "message": "Name must contain 2 to 60 characters"
+                    }
+                  },
+                  "invalidPasswordLength": {
+                    "value": {
+                      "message": "Password must contain 8 to 64 characters"
+                    }
+                  },
+                  "invalidPasswordComposition": {
+                    "value": {
+                      "message": "Password must include at least one letter and one number"
                     }
                   }
                 }
@@ -368,7 +378,7 @@
             }
           },
           "422": {
-            "description": "Coupon is inactive or subtotal is below the minimum",
+            "description": "Coupon is inactive, subtotal is invalid, or subtotal is below the minimum",
             "content": {
               "application/json": {
                 "schema": {
@@ -378,6 +388,11 @@
                   "expired": {
                     "value": {
                       "message": "Coupon has expired"
+                    }
+                  },
+                  "invalidSubtotal": {
+                    "value": {
+                      "message": "Enter a valid order subtotal"
                     }
                   },
                   "minimum": {
@@ -426,7 +441,8 @@
                   "name": "Demo Customer",
                   "line1": "12 Test Street",
                   "city": "Bengaluru",
-                  "postalCode": "560001"
+                  "postalCode": "560001",
+                  "phone": "9876543210"
                 },
                 "paymentMethod": "COD",
                 "couponCode": "SAVE10"
@@ -457,7 +473,8 @@
                     "name": "Demo Customer",
                     "line1": "12 Test Street",
                     "city": "Bengaluru",
-                    "postalCode": "560001"
+                    "postalCode": "560001",
+                    "phone": "9876543210"
                   },
                   "paymentMethod": "COD",
                   "couponCode": "SAVE10",
@@ -465,7 +482,7 @@
                   "discount": 249.9,
                   "tax": 449.82,
                   "delivery": 0,
-                  "total": 2948.82,
+                  "total": 2698.92,
                   "status": "Confirmed",
                   "createdAt": "2026-07-27T01:48:34.696Z"
                 }
@@ -516,7 +533,7 @@
                   },
                   "invalidAddress": {
                     "value": {
-                      "message": "Enter a valid delivery address and 6-digit postal code"
+                      "message": "Review your delivery address, PIN code, and mobile number"
                     }
                   },
                   "invalidPayment": {
@@ -660,7 +677,8 @@
         "properties": {
           "name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 2,
+            "maxLength": 60
           },
           "email": {
             "type": "string",
@@ -669,7 +687,9 @@
           "password": {
             "type": "string",
             "minLength": 8,
-            "maxLength": 20,
+            "maxLength": 64,
+            "pattern": "^(?=.*[A-Za-z])(?=.*\\d).+$",
+            "description": "Must include at least one letter and one number.",
             "format": "password"
           }
         }
@@ -872,25 +892,35 @@
           "name",
           "line1",
           "city",
-          "postalCode"
+          "postalCode",
+          "phone"
         ],
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 2,
             "example": "Demo Customer"
           },
           "line1": {
             "type": "string",
+            "minLength": 5,
             "example": "12 Test Street"
           },
           "city": {
             "type": "string",
+            "minLength": 2,
             "example": "Bengaluru"
           },
           "postalCode": {
             "type": "string",
             "pattern": "^\\d{6}$",
             "example": "560001"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^[6-9]\\d{9}$",
+            "description": "10-digit Indian mobile number.",
+            "example": "9876543210"
           }
         }
       },
@@ -996,8 +1026,8 @@
           "total": {
             "type": "number",
             "format": "double",
-            "description": "When PRACTICE_BUGS=true, the discount is intentionally not deducted.",
-            "example": 2948.82
+            "description": "The discount is deducted by default. When PRACTICE_BUGS=true, the discount is intentionally not deducted.",
+            "example": 2698.92
           },
           "status": {
             "type": "string",
