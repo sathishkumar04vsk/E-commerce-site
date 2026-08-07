@@ -132,12 +132,17 @@ main { flex: 1; }
 .field input:focus { border-color: var(--rust); }
 .field.invalid input { border-color: var(--red); background: #fffafa; }
 .field-error { display: block; color: var(--red); font-size: .76rem; font-weight: 600; margin-top: 6px; }
+.field-help { display: block; color: var(--muted); font-size: .74rem; font-weight: 500; margin-top: 6px; }
 .field-error.standalone { margin: -10px 0 15px; }
 .password-field { display: flex; position: relative; }
 .password-field input { padding-right: 60px; }
 .password-field button { position: absolute; right: 5px; top: 12px; height: 38px; border: 0; background: none; color: var(--rust); font-size: .75rem; font-weight: 800; }
 .strength { display: flex; align-items: center; gap: 9px; margin-top: 7px; color: var(--muted); font-size: .7rem; font-weight: 500; }
 .strength > span { display: flex; gap: 3px; }.strength i { width: 24px; height: 3px; background: #deded7; }.strength i.on { background: var(--green); }
+.password-rules { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 8px; color: var(--muted); font-size: .72rem; font-weight: 500; }
+.password-rules span::before { content: '○'; display: inline-block; margin-right: 4px; }
+.password-rules span.met { color: var(--green); }
+.password-rules span.met::before { content: '✓'; }
 .check-field { display: flex; gap: 9px; align-items: flex-start; color: var(--muted); font-size: .8rem; margin-bottom: 16px; }.check-field input { accent-color: var(--rust); margin-top: 2px; }
 .submit-button { width: 100%; margin-top: 6px; }
 .submit-button:disabled, .checkout-button:disabled { opacity: .65; cursor: wait; transform: none; }

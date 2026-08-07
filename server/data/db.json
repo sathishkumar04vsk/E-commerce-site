@@ -23,6 +23,22 @@
       "password": "$2b$10$Kpagu5sAe9PjXfm3Vzc8l.q7u8wmW2R6hB5YuvQfWV7uNsdf95iJi",
       "role": "customer",
       "locked": false
+    },
+    {
+      "id": 4,
+      "name": "Sumanth",
+      "email": "sumanth23@gmail.com",
+      "password": "$2b$10$i/V98kyfoqbRQzQGcfRlB.t1ZQUGNQwg3lUAMTvjXtAhs5FG0ms6u",
+      "role": "customer",
+      "locked": false
+    },
+    {
+      "id": 5,
+      "name": "Sumanth",
+      "email": "sumanth7543@gmail.com",
+      "password": "$2b$10$1Rfm.AwKY0PohLRMr/taTuVqL9hVsLnW9158CNCY5IevfFhtP2Ti6",
+      "role": "customer",
+      "locked": false
     }
   ],
   "products": [
@@ -31,7 +47,7 @@
       "name": "Wireless Mouse",
       "category": "Accessories",
       "price": 799,
-      "stock": 12,
+      "stock": 10,
       "rating": 4.4,
       "description": "Ergonomic wireless mouse with silent clicks."
     },
@@ -40,7 +56,7 @@
       "name": "Mechanical Keyboard",
       "category": "Accessories",
       "price": 2499,
-      "stock": 5,
+      "stock": 3,
       "rating": 4.6,
       "description": "Compact mechanical keyboard with tactile switches."
     },
@@ -67,7 +83,7 @@
       "name": "Laptop Stand",
       "category": "Office",
       "price": 1299,
-      "stock": 18,
+      "stock": 17,
       "rating": 4.3,
       "description": "Adjustable aluminium stand for laptops up to 16 inches."
     },
@@ -76,7 +92,7 @@
       "name": "Web Camera",
       "category": "Office",
       "price": 2199,
-      "stock": 8,
+      "stock": 7,
       "rating": 4,
       "description": "1080p webcam with built-in microphone."
     }
@@ -132,6 +148,86 @@
       "total": 2948.82,
       "status": "Confirmed",
       "createdAt": "2026-07-28T16:56:49.632Z"
+    },
+    {
+      "id": "ORD-1786070448723",
+      "userId": 3,
+      "items": [
+        {
+          "productId": 1,
+          "name": "Wireless Mouse",
+          "price": 799,
+          "quantity": 1
+        },
+        {
+          "productId": 2,
+          "name": "Mechanical Keyboard",
+          "price": 2499,
+          "quantity": 1
+        },
+        {
+          "productId": 5,
+          "name": "Laptop Stand",
+          "price": 1299,
+          "quantity": 1
+        },
+        {
+          "productId": 6,
+          "name": "Web Camera",
+          "price": 2199,
+          "quantity": 1
+        }
+      ],
+      "address": {
+        "name": "Sathishkumar V",
+        "line1": "80th feet road, Kalyan Nagar",
+        "city": "Bengaluru",
+        "postalCode": "560043",
+        "phone": "9003382323"
+      },
+      "paymentMethod": "COD",
+      "couponCode": null,
+      "subtotal": 6796,
+      "discount": 0,
+      "tax": 1223.28,
+      "delivery": 0,
+      "total": 8019.28,
+      "status": "Confirmed",
+      "createdAt": "2026-08-07T02:40:48.723Z"
+    },
+    {
+      "id": "ORD-1786071394389",
+      "userId": 4,
+      "items": [
+        {
+          "productId": 1,
+          "name": "Wireless Mouse",
+          "price": 799,
+          "quantity": 1
+        },
+        {
+          "productId": 2,
+          "name": "Mechanical Keyboard",
+          "price": 2499,
+          "quantity": 1
+        }
+      ],
+      "address": {
+        "name": "Sumanth",
+        "line1": "80th feet road, Kalyan Nagar",
+        "city": "Bengaluru",
+        "postalCode": "560043",
+        "phone": "9003382323"
+      },
+      "paymentMethod": "COD",
+      "couponCode": null,
+      "subtotal": 3298,
+      "discount": 0,
+      "tax": 593.64,
+      "delivery": 0,
+      "total": 3891.64,
+      "status": "Confirmed",
+      "createdAt": "2026-08-07T02:56:34.389Z"
     }
   ]
 }
