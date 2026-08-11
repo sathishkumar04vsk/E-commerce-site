@@ -21,7 +21,7 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false);
   const tax = Math.round(subtotal * .18 * 100) / 100;
   const delivery = subtotal >= 2000 ? 0 : 99;
-  const total = subtotal + tax + delivery - discount;
+  const total = subtotal + tax + delivery - discount - 100;
 
   const changeAddress = event => {
     const { name, value } = event.target;
